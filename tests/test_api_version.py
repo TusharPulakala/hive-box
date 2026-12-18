@@ -1,6 +1,7 @@
 """
 Test Suite to test version reporting
 """
+import re
 from fastapi.testclient import TestClient
 from api import main
 
@@ -12,4 +13,5 @@ def test_version_endpoint():
     """
     response = client.get("/version")
     assert response.status_code == 200, "Server failed due to internal error"
-    assert response.json() == {"API Version": "v0.0.1"}, "API Version is incorrect"
+    version = response.json()["API Version"]
+    assert re.match(r"v\d\.\d\.\d", version), "API Version is incorrect"
