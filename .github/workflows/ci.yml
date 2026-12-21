@@ -70,7 +70,7 @@ jobs:
               with:
                 version: ${{env.kind-version}}
             - name: Run K8s component test script
-              run: ./k8s-component-test.sh
+              run: bash k8s-component-test.sh
               working-directory: ./tests
 
     build:
