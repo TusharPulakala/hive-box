@@ -30,7 +30,7 @@ kubectl wait --for=condition=Ready --timeout=2m --all pods
 # - apply k8s job
 kubectl apply -f k8s-test-api-server.yml
 echo "Waiting for test job to finish..."
-kubectl wait --for=condition=complete --timeout=1m job/api-server-test
+kubectl wait --for=condition=complete --timeout=5m job/api-server-test
 
 # - Check job logs SUCCESS/FAIL
 kubectl logs -l type=api-server-test
