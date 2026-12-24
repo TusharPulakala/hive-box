@@ -83,7 +83,10 @@ class MockGoodResponse():
         """Returns mock json response"""
         return {
             "sensors": [
-                {"lastMeasurement": {"value": "32.0"}}
+                {
+                    "title": "Average Temperature",
+                    "lastMeasurement": {"value": "32.0"}
+                }
             ]
         }
 
@@ -94,7 +97,10 @@ class MockTooHotResponse():
         """Returns mock json response"""
         return {
             "sensors": [
-                {"lastMeasurement": {"value": "40.0"}}
+                {
+                    "title": "Average Temperature",
+                    "lastMeasurement": {"value": "40.0"}
+                    }
             ]
         }
 
@@ -105,6 +111,9 @@ class MockTooColdResponse():
         """Returns mock json response"""
         return {
             "sensors": [
-                {"lastMeasurement": {"value": "8.0"}}
+                {
+                    "title": "Average Temperature",
+                    "lastMeasurement": {"value": "8.0"}
+                    }
             ]
         }

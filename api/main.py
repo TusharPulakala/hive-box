@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException
 from prometheus_client import make_asgi_app
 from . import __version__
 
-app = FastAPI()
+app = FastAPI(root_path="/api")
 metrics_app = make_asgi_app()
 app.mount("/metrics", metrics_app)
 dotenv.load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
@@ -39,7 +39,12 @@ def avg_temperature():
         response = requests.get(base_url + box, timeout=10)
         if response.status_code == 200:
             data = response.json()
-            temps.append(float(data["sensors"][0]["lastMeasurement"]["value"]))
+            sensors = data["sensors"]
+            for sensor in sensors:
+                if "emperature" in sensor["title"]:
+                    # print(float(sensor["lastMeasurement"]["value"]))
+                    temps.append(float(sensor["lastMeasurement"]["value"]))
+                    break
         else:
             raise HTTPException(
                 status_code=response.status_code,

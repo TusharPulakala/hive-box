@@ -9,6 +9,8 @@ on:
 env:
     python-version: "3.14"
     uv-version: "0.11.8"
+    kind-version: "v0.33.0"
+    kubectl-version: "v1.37.1"
 
 jobs:
     linting:
@@ -58,9 +60,25 @@ jobs:
                 uv sync --locked
                 uv run pytest tests
     
+    k8s-component-test:
+        runs-on: ubuntu-latest
+        needs: [linting, testing]
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+            - name: Create kind cluster
+              uses: helm/kind-action@v1
+              with:
+                cluster_name: kind
+                version: ${{env.kind-version}}
+                kubectl_version: ${{env.kubectl-version}}
+            - name: Run K8s component test script
+              run: bash k8s-component-test.sh
+              working-directory: ./tests
+
     build:
         runs-on: ubuntu-latest
-        needs: linting
+        needs: k8s-component-test
         steps:
             - name: Checkout code
               uses: actions/checkout@v7

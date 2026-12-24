@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: api-server-test
+spec:
+  backoffLimit: 4
+  template:
+    metadata:
+      labels:
+        type: api-server-test
+    spec:
+      containers:
+      - name: api-server-test
+        image: test-api-server
+        imagePullPolicy: Never
+        env:
+          - name: SERVICE_URL
+            value: http://demo.hive-box.com/api
+      restartPolicy: Never
